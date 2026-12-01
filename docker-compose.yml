@@ -1,7 +1,7 @@
 # Ambiente de desenvolvimento. Produção fica em docker-compose.prod.yml (README › Publicação).
 services:
   db:
-    image: postgres:17.11
+    image: postgres:17.12
     restart: unless-stopped
     environment:
       POSTGRES_DB: crm
@@ -25,7 +25,7 @@ services:
   # pasta das chaves da sessão, num volume, para o login não cair quando o contêiner reinicia. O código entra só para
   # leitura, e o build fica num volume.
   api:
-    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    image: mcr.microsoft.com/dotnet/sdk:10.0.404
     working_dir: /src
     # Compila e sobe a API. Num "docker compose run", o que vier depois do nome do serviço vai para ela, como o
     # preparar-demonstracao. Pare o api antes: os dois compilam no mesmo volume.
@@ -61,7 +61,7 @@ services:
   # volume (o ArtifactsPath, que o MSBuild lê do ambiente).
   ef:
     profiles: [ferramentas]
-    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    image: mcr.microsoft.com/dotnet/sdk:10.0.404
     working_dir: /src/src/Crm.Api
     # O dotnet ef lê o projeto antes de compilar e precisa do restore feito no volume.
     entrypoint: [sh, -c, 'dotnet tool restore > /dev/null && dotnet restore -v q && dotnet ef "$$@"', ef]
@@ -85,7 +85,7 @@ services:
   # e os eventos ficam pendentes. A API o chama em http://n8n:5678, e os fluxos chamam a API em http://api:5080.
   # A conta de dono, as credenciais e a chave que as criptografa ficam no volume, nunca aqui.
   n8n:
-    image: n8nio/n8n:2.43.7
+    image: n8nio/n8n:2.50.3
     restart: unless-stopped
     environment:
       # Os agendamentos no horário de Brasília. Os fluxos do CRM também levam o fuso nas configurações deles.

@@ -11,7 +11,7 @@ x-logs: &logs
 
 services:
   db:
-    image: postgres:17.11
+    image: postgres:17.12
     restart: unless-stopped
     environment:
       POSTGRES_DB: crm
@@ -66,7 +66,7 @@ services:
     logging: *logs
 
   caddy:
-    image: caddy:2.11.7
+    image: caddy:2.11.9
     restart: unless-stopped
     ports:
       # Com o PORTAS_IP vazio, como no servidor, o Docker publica as portas em todas as interfaces, no IPv4 e no IPv6 (um
@@ -90,7 +90,7 @@ services:
 
   # pg_dump diário às 03:00 (horário de Brasília), com 14 dias guardados numa pasta do servidor.
   backup:
-    image: postgres:17.11
+    image: postgres:17.12
     restart: unless-stopped
     entrypoint: ["sh", "/backup/backup.sh"]
     environment:
