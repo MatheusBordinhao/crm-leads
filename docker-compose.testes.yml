@@ -8,7 +8,7 @@ name: crm-testes
 
 services:
   testes:
-    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    image: mcr.microsoft.com/dotnet/sdk:10.0.404
     working_dir: /src
     entrypoint: ["dotnet", "test", "--artifacts-path", "/artefatos", "--results-directory", "/artefatos/TestResults"]
     environment:
